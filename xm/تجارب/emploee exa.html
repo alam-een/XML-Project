@@ -1,0 +1,76 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Books based on Price</title>
+  <script>
+    function displayEmployee()//فتح وسم الجافاسكريبت وتعريف الدالة الرئيسية displayEmployee() التي ستعمل فور ضغط المستخدم على الزر في الصفحة.
+    {
+      // let price = document.getElementById("p").value; 
+      //document.getElementById('d').innerHTML = price; 
+      var table = "<table border = '1' >"; 
+          table += "<tr> <th> id </th>"; 
+          table += "<th> First name </th>"; 
+          table += "<th> Last Name </th>"; 
+          table += "<th> Department </th>"; 
+          table += "<th> Job Title </th>";
+          table += "<th> Salary </th>";  
+          table += "<th> Hire Date </th> </tr>"; 
+          var sal = document.getElementById("s").value; 
+      
+        var ajax = new XMLHttpRequest(); //ajax object 
+        
+        ajax.open("get", "emplyee.xml", true); //إستدعاء ملف xml
+        ajax.send();
+        ajax.onreadystatechange = function()
+        {
+          if(ajax.readyState == 4 && ajax.status == 200)
+          {
+              
+              var tree = ajax.responseXML;//وظيفتها الأساسية هي استقبال رد الخادم 
+              var emp = tree.getElementsByTagName('employee'); //array of employees 
+              
+              for(var i = 0 ; i < emp.length; i++)
+              {
+                var id = emp[i].getAttribute("id");//استخراج قيمة السمة (Attribute) المسماة id الخاصة بالعنصر الحالي
+                var fname = emp[i].getElementsByTagName('firstName')[0].childNodes[0].nodeValue; 
+                var lname = emp[i].getElementsByTagName('lastName')[0].childNodes[0].nodeValue; 
+                var dep = emp[i].getElementsByTagName('department')[0].childNodes[0].nodeValue; 
+                var jobTitle = emp[i].getElementsByTagName('jobTitle')[0].childNodes[0].nodeValue; 
+                var salary = emp[i].getElementsByTagName('salary')[0].childNodes[0].nodeValue; 
+                var hireDate = emp[i].getElementsByTagName('hireDate')[0].childNodes[0].nodeValue; 
+                
+                if(parseFloat(salary) >= parseFloat(sal))
+                {
+                table += "<tr> <th>" + id + "</th>"; 
+                table += "<th>" + fname + "</th>"; 
+                table += "<th>" + lname + "</th>";
+                table += "<th>" + dep + "</th>";
+                table += "<th>" + jobTitle + "</th>";
+                table += "<th>" + salary + "</th>"; 
+                table += "<th>" + hireDate  + "</th> </tr>"; 
+                }
+              }
+              table += "</table>"; 
+    
+             } 
+             document.getElementById("d").innerHTML = table; 
+        };
+        
+  
+    }
+  </script>
+</head>
+<body>
+  <div id = "d">
+  
+    <fieldset>
+      <legend>Employee Form </legend>
+      Employee Salary: <input type = "text" name = "salary" id = "s"
+                         placeholder="Enter Employee Salary">
+      <button onclick ="displayEmployee()">Display Employee</button>
+    </fieldset>
+  
+  </div>
+</body>
+</html>

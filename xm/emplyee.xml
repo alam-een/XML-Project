@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<employees>
+  <employee id  ="101">
+    
+    <firstName>Ahmad</firstName>
+    <lastName>Ali</lastName>
+    <department>Math</department>
+    <jobTitle>Web Developer</jobTitle>
+    <salary>3500</salary>
+    <hireDate>1-1-2020</hireDate>
+  </employee>
+  <employee  id = "102">
+    
+    <firstName>Ahmad</firstName>
+    <lastName>Ali</lastName>
+    <department>IT</department>
+    <jobTitle>Web Developer</jobTitle>
+    <salary>2500</salary>
+    <hireDate>1 - 1 - 2020</hireDate>
+  </employee>
+  <employee id = "103">
+    
+    <firstName>Ahmad</firstName>
+    <lastName>Ali</lastName>
+    <department>IT</department>
+    <jobTitle>Web Developer</jobTitle>
+    <salary>2000</salary>
+    <hireDate>1 - 1 - 2020</hireDate>
+  </employee>
+  <employee id = "104">
+   
+    <firstName>Ahmad</firstName>
+    <lastName>Ali</lastName>
+    <department>Management</department>
+    <jobTitle>Web Developer</jobTitle>
+    <salary>4000</salary>
+    <hireDate>1 - 1 - 2020</hireDate>
+  </employee>
+  <employee id = "105">
+   
+    <firstName>Ahmad</firstName>
+    <lastName>Ali</lastName>
+    <department>Art</department>
+    <jobTitle>Web Developer</jobTitle>
+    <salary>5000</salary>
+    <hireDate>1 - 1 - 2020</hireDate>
+  </employee>
+
+</employees>

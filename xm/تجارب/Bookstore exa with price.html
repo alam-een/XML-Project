@@ -1,0 +1,82 @@
+<!--   
+using ajax and Dom, read the Bookstore xml file and display all books 
+that has price >= value. 
+allow the user to enter the value of book price via HTML Form   
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Books based on Price</title>
+  <script>
+    function displayBooks()
+    {
+      //let price = document.getElementById("p").value; 
+      //document.getElementById('d').innerHTML = price; 
+      var table = "<table border = '1' >"; 
+          table += "<tr> <th> Title </th>"; 
+          table += "<th> Author </th>"; 
+          table += "<th> Price </th>"; 
+          table += "<th> Year </th> </tr>"; 
+          //document.getElementById("d").innerHTML = table; 
+        let p = document.getElementById("p").value; //return the value that user enter 
+        let c = document.getElementById("c").value; 
+        var ajax = new XMLHttpRequest(); //ajax object 
+        
+        ajax.open("get", "bookstore.xml", true); 
+        ajax.send();
+        ajax.onreadystatechange = function()
+        {
+          if(ajax.readyState == 4 && ajax.status == 200)
+          {
+              var tree = ajax.responseXML; 
+              var books = tree.getElementsByTagName('book'); //array of books 
+              
+              for(var i = 0 ; i < books.length; i++)
+              {
+                var cat = books[i].getAttribute("category"); 
+                var title = books[i].getElementsByTagName('title')[0].childNodes[0].nodeValue; 
+                var author = books[i].getElementsByTagName('author')[0].childNodes[0].nodeValue; 
+                var price = books[i].getElementsByTagName('price')[0].childNodes[0].nodeValue; 
+                var year = books[i].getElementsByTagName('year')[0].childNodes[0].nodeValue;
+                //alert("user Price:" + p);
+                //alert("book Price: " + price); 
+                if((parseFloat(price) >= parseFloat(p)) && 
+                ((cat == c) || c == "All"))
+                {
+                  table += "<tr> <th>" + title + "</th>"; 
+                  table += "<th>" + author + "</th>"; 
+                  table += "<th>" + price + "</th>"; 
+                  table += "<th>" + year  + "</th> </tr>"; 
+                }
+              }
+              table += "</table>"; 
+    
+             } 
+             document.getElementById("d").innerHTML = table; 
+        };
+        
+  
+    }
+  </script>
+</head>
+<body>
+  <div id = "d">
+  
+    <fieldset>
+      <legend>Books Form </legend>
+      Book Price: <input type = "text" name = "price" id = "p"
+                         placeholder="Enter Book Price"><br>
+      Book category: <select id = "c">
+        <option value = "All" > All categories</option>
+        <option value = "web"> Web Technology</option>
+        <option value = "cooking"> cooking Books</option>
+        <option value = "children"> children Books</option>
+      </select> 
+      
+      <button onclick ="displayBooks()">Display Books</button>
+    </fieldset>
+  
+  </div>
+</body>
+</html>

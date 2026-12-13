@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Read Online XML via AJAX</title>
+    <script>
+        function loadOnlineXML() {
+            var xhttp = new XMLHttpRequest();
+            
+            // هنا نضع الرابط الكامل للملف الأونلاين بدلاً من اسم الملف المحلي
+            var url = "https://www.w3schools.com/xml/cd_catalog.xml"; 
+            
+            xhttp.open("GET", url, true);
+            xhttp.send();
+
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var xmlDoc = this.responseXML;
+                    var table = "<table border='1'>";
+                    table += "<tr><th>Title</th><th>Artist</th><th>Country</th></tr>";
+
+                    var cds = xmlDoc.getElementsByTagName("CD");
+                    for (var i = 0; i < cds.length; i++) {
+                        var title   = cds[i].getElementsByTagName("TITLE")[0].childNodes[0].nodeValue;
+                        var artist  = cds[i].getElementsByTagName("ARTIST")[0].childNodes[0].nodeValue;
+                        var country = cds[i].getElementsByTagName("COUNTRY")[0].childNodes[0].nodeValue;
+
+                        table += "<tr><td>" + title + "</td><td>" + artist + "</td><td>" + country + "</td></tr>";
+                    }
+                    table += "</table>";
+                    document.getElementById("result").innerHTML = table;
+                }
+            };
+        }
+    </script>
+</head>
+<body onload="loadOnlineXML()">
+    <h2>Online XML Catalog</h2>
+    <div id="result"></div>
+</body>
+</html>
